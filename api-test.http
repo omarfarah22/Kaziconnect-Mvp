@@ -1,0 +1,55 @@
+### Test backend
+GET http://localhost:3000/
+
+### Get all opportunities
+GET http://localhost:3000/opportunities
+
+### Create an opportunity
+POST http://localhost:3000/opportunities
+Content-Type: application/json
+
+{
+  "title": "Junior Software Developer Intern",
+  "description": "An internship opportunity for a beginner interested in software development and web technologies.",
+  "organization": "KaziConnect Demo Company",
+  "location": "Garissa, Kenya",
+  "type": "internship",
+  "requirements": ["Basic HTML", "Basic JavaScript", "Willingness to learn"],
+  "deadline": "2027-01-30T23:59:59.000Z",
+  "provider": "507f1f77bcf86cd799439011"
+}
+
+### Get all opportunities again
+GET http://localhost:3000/opportunities
+
+### Create opportunity with valid data
+POST http://localhost:3000/opportunities
+Content-Type: application/json
+
+{
+  "title": "Junior Software Developer Intern",
+  "description": "An internship for beginner developers.",
+  "location": "Garissa, Kenya",
+  "requirements": ["Basic HTML", "Basic CSS", "JavaScript"],
+  "deadline": "2027-01-30T23:59:59.000Z",
+  "provider": "507f1f77bcf86cd799439011"
+}
+### Test validation
+POST http://localhost:3000/opportunities
+Content-Type: application/json
+
+{
+  "title": "",
+  "description": 123
+}
+POST http://localhost:3000/opportunities
+Content-Type: application/json
+
+{
+  "title": "Junior Software Developer Intern",
+  "description": "An internship for beginners interested in software development.",
+  "location": "Garissa, Kenya",
+  "requirements": ["Basic HTML", "Basic JavaScript"],
+  "deadline": "2027-01-30T23:59:59.000Z",
+  "provider": "507f1f77bcf86cd79943901"
+}
