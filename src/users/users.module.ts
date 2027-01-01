@@ -7,6 +7,7 @@ import { UsersService } from './users.service.js';
 import { UsersController } from './users.controller.js';
 import { User, UserSchema } from './user.schema.js';
 import { JwtAuthGuard } from './guards/jwt-auth.guard.js';
+import { RolesGuard } from './guards/roles.guard.js';
 
 @Module({
   imports: [
@@ -19,7 +20,7 @@ import { JwtAuthGuard } from './guards/jwt-auth.guard.js';
   }),
 ],
   controllers: [UsersController],
-  providers: [UsersService, JwtAuthGuard],
+  providers: [UsersService, JwtAuthGuard, RolesGuard],
   exports: [UsersService],
 })
 export class UsersModule {}

@@ -1,11 +1,12 @@
 import {
   IsString,
   IsNotEmpty,
-  IsOptional,
   IsArray,
   IsDateString,
   MinLength,
+  IsEnum 
 } from 'class-validator';
+import { OpportunityType } from '../opportunity.schema.js';
 
 export class CreateOpportunityDto {
   @IsString()
@@ -28,7 +29,12 @@ export class CreateOpportunityDto {
   @IsDateString()
   deadline: string;
 
-  @IsOptional()
   @IsString()
-  provider: string;
+@IsNotEmpty()
+organization: string;
+
+@IsEnum(OpportunityType)
+type: OpportunityType;
+
+
 }

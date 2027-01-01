@@ -6,11 +6,17 @@ import {
   Param,
   Patch,
   Post,
+  Req,
 } from '@nestjs/common';
 
 import { OpportunitiesService } from './opportunities.service.js';
 import { Opportunity } from './opportunity.schema.js';
 import { CreateOpportunityDto } from './dto/create-opportunity.dto.js';
+import { UseGuards } from '@nestjs/common';
+import { JwtAuthGuard } from '../users/guards/jwt-auth.guard.js';
+import { RolesGuard } from '../users/guards/roles.guard.js';
+import { Roles } from '../users/decorators/roles.decorator.js';
+import { UpdateOpportunityDto } from './dto/update-opportunity.dto.js';
 
 @Controller('opportunities')
 export class OpportunitiesController {
@@ -18,8 +24,10 @@ export class OpportunitiesController {
     private readonly opportunitiesService: OpportunitiesService,
   ) {}
 @Post()
-create(@Body() data: CreateOpportunityDto) {
-  return this.opportunitiesService.create(data);
+@UseGuards(JwtAuthGuard, RolesGuard)
+@Roles('opportunity_provider')
+create(@Body() data: CreateOpportunityDto, @Req() request: any) {
+  return this.opportunitiesService.create(data, request.user.sub);
 }
   
 
@@ -34,15 +42,31 @@ create(@Body() data: CreateOpportunityDto) {
   }
 
   @Patch(':id')
-  update(
-    @Param('id') id: string,
-    @Body() data: Partial<Opportunity>,
-  ) {
-    return this.opportunitiesService.update(id, data);
+@UseGuards(JwtAuthGuard, RolesGuard)
+@Roles('opportunity_provider')
+update(
+  @Param('id') id: string,
+  @Body() data: UpdateOpportunityDto,
+  @Req() request: any,
+) {
+  return this.opportunitiesService.update(
+    id,
+    data,
+    request.user.sub,
+  );
+}
+
+@Delete(':id')
+@UseGuards(JwtAuthGuard, RolesGuard)
+@Roles('opportunity_provider')
+delete(
+  @Param('id') id: string,
+  @Req() request: any,
+) {
+  return this.opportunitiesService.delete(
+    id,
+    request.user.sub,
+  );
   }
 
-  @Delete(':id')
-  delete(@Param('id') id: string) {
-    return this.opportunitiesService.delete(id);
-  }
 }
