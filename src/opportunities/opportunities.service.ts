@@ -22,9 +22,64 @@ export class OpportunitiesService {
   return opportunity.save();
 }
 
-  async findAll() {
-    return this.opportunityModel.find().exec();
+  
+async findAll(
+  page = 1,
+  limit = 5,
+  type?: string,
+  location?: string,
+  keyword?: string,
+) {
+  // Ensure page and limit are valid
+  page = Math.max(1, Number(page) || 1);
+  limit = Math.min(50, Math.max(1, Number(limit) || 5));
+
+  // Build the MongoDB filter
+  const filter: Record<string, any> = {};
+
+  if (type) {
+    filter.type = type;
   }
+
+  if (location) {
+    filter.location = {
+      $regex: location,
+      $options: 'i',
+    };
+  }
+
+  if (keyword) {
+    filter.$or = [
+      { title: { $regex: keyword, $options: 'i' } },
+      { description: { $regex: keyword, $options: 'i' } },
+      { organization: { $regex: keyword, $options: 'i' } },
+    ];
+  }
+
+  // Calculate how many records to skip
+  const skip = (page - 1) * limit;
+
+  // Retrieve opportunities and count matching records
+  const [data, total] = await Promise.all([
+    this.opportunityModel
+      .find(filter)
+      .sort({ createdAt: -1 })
+      .skip(skip)
+      .limit(limit)
+      .exec(),
+
+    this.opportunityModel.countDocuments(filter).exec(),
+  ]);
+
+  return {
+    data,
+    total,
+    page,
+    limit,
+    totalPages: Math.ceil(total / limit),
+  };
+}
+
 
   async findOne(id: string) {
     const opportunity = await this.opportunityModel.findById(id).exec();

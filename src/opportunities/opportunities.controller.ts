@@ -7,6 +7,7 @@ import {
   Patch,
   Post,
   Req,
+  Query,
 } from '@nestjs/common';
 
 import { OpportunitiesService } from './opportunities.service.js';
@@ -32,9 +33,21 @@ create(@Body() data: CreateOpportunityDto, @Req() request: any) {
   
 
   @Get()
-  findAll() {
-    return this.opportunitiesService.findAll();
-  }
+findAll(
+  @Query('page') page: string,
+  @Query('limit') limit: string,
+  @Query('type') type?: string,
+  @Query('location') location?: string,
+  @Query('keyword') keyword?: string,
+) {
+  return this.opportunitiesService.findAll(
+    Number(page) || 1,
+    Number(limit) || 5,
+    type,
+    location,
+    keyword,
+  );
+}
 
   @Get(':id')
   findOne(@Param('id') id: string) {
