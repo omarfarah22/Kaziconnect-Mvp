@@ -11,8 +11,9 @@ import { ApplicationsModule } from './applications/applications.module.js';
 @Module({
   imports: [
     ConfigModule.forRoot({
-      isGlobal: true,
-    }),
+  isGlobal: true,
+  envFilePath: process.env.NODE_ENV === 'test' ? '.env.test' : '.env',
+}),
 
     MongooseModule.forRoot(process.env.MONGODB_URI!),
 

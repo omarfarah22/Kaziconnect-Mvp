@@ -1,4 +1,6 @@
+
 import { defineConfig } from 'vitest/config';
+import { loadEnv } from 'vite';
 
 export default defineConfig({
   resolve: { tsconfigPaths: true },
@@ -6,5 +8,6 @@ export default defineConfig({
     globals: true,
     root: './',
     include: ['**/*.e2e-spec.ts'],
+    env: loadEnv('test', process.cwd(), ''),
   },
 });
